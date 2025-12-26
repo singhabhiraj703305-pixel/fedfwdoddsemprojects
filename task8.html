@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Showcase (OOP + Theming)</title>
+
+    
+    <style>
+        
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --card-bg: #f4f4f4;
+        }
+
+        .theme-dark {
+            --bg-color: #121212;
+            --text-color: #ffffff;
+            --card-bg: #1e1e1e;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        header button {
+            padding: 8px 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .product-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .product-card.electronic {
+            border-left: 5px solid #2196f3;
+        }
+
+        .product-card.clothing {
+            border-left: 5px solid #e91e63;
+        }
+    </style>
+</head>
+
+<body class="theme-light">
+
+    <header>
+        <h1>Product Showcase</h1>
+        <button id="themeBtn">Toggle Theme</button>
+    </header>
+
+    <div class="product-container" id="productContainer">
+        
+    </div>
+
+ 
+    <script>
+   
+        class Product {
+            constructor(name, price) {
+                this.name = name;
+                this.price = price;
+            }
+
+            display() {
+                return `
+                    <div class="product-card">
+                        <h2>${this.name}</h2>
+                        <p>Price: ₹${this.price}</p>
+                    </div>
+                `;
+            }
+        }
+
+        
+        class ElectronicProduct extends Product {
+            constructor(name, price, brand) {
+                super(name, price);
+                this.brand = brand;
+            }
+
+            display() {
+                return `
+                    <div class="product-card electronic">
+                        <h2>${this.name}</h2>
+                        <p>Brand: ${this.brand}</p>
+                        <p>Price: ₹${this.price}</p>
+                    </div>
+                `;
+            }
+        }
+
+        
+        class ClothingProduct extends Product {
+            constructor(name, price, size) {
+                super(name, price);
+                this.size = size;
+            }
+
+            display() {
+                return `
+                    <div class="product-card clothing">
+                        <h2>${this.name}</h2>
+                        <p>Size: ${this.size}</p>
+                        <p>Price: ₹${this.price}</p>
+                    </div>
+                `;
+            }
+        }
+
+        
+        const products = [
+            new ElectronicProduct("Smartphone", 70000, "Iqoo"),
+            new ClothingProduct("T-Shirt", 799, "M"),
+            new ElectronicProduct("Laptop", 700000, "Asus"),
+            new ClothingProduct("Jeans", 1999, "32")
+        ];
+
+        
+        const container = document.getElementById("productContainer");
+        products.forEach(product => {
+            container.innerHTML += product.display();
+        });
+
+        
+        document.getElementById("themeBtn").addEventListener("click", () => {
+            document.body.classList.toggle("theme-dark");
+        });
+    </script>
+
+</body>
+</html>

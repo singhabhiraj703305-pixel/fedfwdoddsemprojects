@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conditional Greeting</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(120deg, #89f7fe, #66a6ff);
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            text-align: center;
+            transition: transform 0.4s ease;
+        }
+
+        .container:hover {
+            transform: scale(1.03);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4a90e2;
+            color: white;
+            cursor: pointer;
+            transition: background 0.4s ease;
+        }
+
+        button:hover {
+            background: #357ABD;
+        }
+
+        #message {
+            margin-top: 20px;
+            font-size: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        #message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Personalized Greeting</h2>
+        <input type="text" id="username" placeholder="Enter your name" />
+        <select id="mood">
+            <option value="happy">Happy</option>
+            <option value="excited">Excited</option>
+            <option value="tired">Tired</option>
+            <option value="sad">Sad</option>
+        </select>
+        <button onclick="generateMessage()">Show Greeting</button>
+        <p id="message"></p>
+    </div>
+
+    <script>
+        function generateMessage() {
+            const name = document.getElementById("username").value;
+            const mood = document.getElementById("mood").value;
+            const messageBox = document.getElementById("message");
+
+            if (!name) {
+                messageBox.textContent = "Please enter your name!";
+                messageBox.classList.add("show");
+                return;
+            }
+
+            const hour = new Date().getHours();
+            let greeting = "";
+
+            if (hour < 12) {
+                greeting = "Good Morning";
+            } else if (hour < 18) {
+                greeting = "Good Afternoon";
+            } else {
+                greeting = "Good Evening";
+            }
+
+            const moodMessage = {
+                happy: "It's great to see you feeling happy! 😊",
+                excited: "Your excitement is contagious! ⚡",
+                tired: "Hope you get some rest soon! 😴",
+                sad: "Sending positive vibes your way. 💛"
+            };
+
+            messageBox.textContent = `${greeting}, ${name}! ${moodMessage[mood]}`;
+            messageBox.classList.add("show");
+        }
+    </script>
+</body>
+</html>
